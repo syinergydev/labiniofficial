@@ -1,0 +1,67 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img, video, iframe { max-width: 100%; }
+  .grid > * { min-width: 0; }
+  :focus-visible { outline: 2px solid #2AB7F5; outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: #BFE8FB; color: #0A1B4D; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10; }
+  .section-y { @apply py-16 sm:py-20 lg:py-28; }
+
+  .h-display { @apply font-extrabold leading-[1.04] tracking-tight text-[clamp(2.1rem,5.2vw,4.4rem)]; }
+  .h-section { @apply font-extrabold leading-[1.08] tracking-tight text-[clamp(1.75rem,3.6vw,3rem)]; }
+  .h-card { @apply font-bold leading-tight tracking-tight text-xl sm:text-2xl; }
+  .lead { @apply text-base leading-relaxed text-slate2 sm:text-lg; }
+
+  .btn {
+    @apply relative inline-flex min-h-[48px] max-w-full items-center justify-center gap-2 rounded-full py-2 text-center sm:whitespace-nowrap px-6 text-[15px] font-semibold transition-colors duration-200;
+  }
+  .btn-primary { @apply bg-labini text-white hover:bg-labini-600; }
+  .btn-light { @apply bg-white text-labini hover:bg-aqua-100; }
+  .btn-ghost { @apply border border-line bg-white text-labini hover:border-labini; }
+  .btn-ghost-onblue { @apply border border-white/40 text-white hover:bg-white/10; }
+  .btn-aqua { @apply bg-aqua text-navy hover:bg-aqua-200; }
+
+  .tag { @apply inline-flex items-center gap-2 text-sm font-semibold text-labini; }
+  .tag::before { content: ''; @apply h-2 w-2 rounded-full bg-aqua; }
+
+  .prose-lab p { @apply mb-4 text-base leading-relaxed text-slate2 sm:text-[17px]; }
+}
+
+/* Gambar dengan topeng (mask reveal) */
+.mask-reveal { overflow: hidden; }
+
+/* Hormati prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Kolom masonry galeri */
+.masonry { column-gap: 16px; columns: 1; }
+@media (min-width: 560px) { .masonry { columns: 2; } }
+@media (min-width: 1024px) { .masonry { columns: 3; } }
+.masonry > * { break-inside: avoid; margin-bottom: 16px; }
+
+/* Strip horizontal */
+.hstrip-scroll { scrollbar-width: none; }
+.hstrip-scroll::-webkit-scrollbar { display: none; }
